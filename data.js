@@ -1466,7 +1466,7 @@ const EVENTS_DATA = {
     "10-12": [
         { year: 2022, title: "Niloufar Hamedi and Elahe Mohammadi Imprisoned", desc: "Journalists Niloufar Hamedi and Elahe Mohammadi, who broke the Mahsa Amini story and covered her funeral, arrested and charged with espionage.", src: "CPJ, 'Iran: Journalists Arrested', 2022" },
         { year: 1981, title: "Khamenei Survives Assassination Attempt", desc: "Ali Khamenei survived a bombing that permanently injured his right arm. The attack was used to justify further intensification of executions.", src: "Reuters, June 1981" },
-        { year: 2020, title: "Ruhollah Zam Executed", desc: "Dissident journalist Ruhollah Zam, kidnapped from Iraq by Iranian agents, was executed. He had been sentenced to death for running a news channel.", src: "RSF, 'Iran: Journalist Executed', Dec 2020", url: "https://rsf.org/en/news/iran-executes-journalist-ruhollah-zam" }
+        { year: 2020, title: "Ruhollah Zam Executed", desc: "Dissident journalist Ruhollah Zam, kidnapped from Iraq by Iranian agents, was executed. He had been sentenced to death for running a news channel.", src: "RSF, 'Iran: Journalist Executed', Dec 2020", url: "https://rsf.org/en/news/iran-executes-journalist-ruhollah-zam", deaths: 1 }
     ],
     "10-13": [
         { year: 2022, title: "Protesters Chant 'Death to the Dictator'", desc: "Protesters across Iran chanted 'Death to Khamenei' and 'This is the year of blood — Seyyed Ali will be toppled,' directly challenging the Supreme Leader.", src: "BBC News, October 2022" },

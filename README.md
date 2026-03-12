@@ -38,6 +38,13 @@ All events are documented from credible human rights organizations and verified 
 - [Reporters Without Borders (RSF)](https://rsf.org/) — Press freedom violations
 - [Committee to Protect Journalists (CPJ)](https://cpj.org/) — Journalist killings and imprisonments
 
+## Related Projects
+
+- [Islamic Republic Influence Networks](https://github.com/goldenowlosint/Islamic-Republic-Influence-Networks) — OSINT dataset of 10,700+ Twitter/X and Instagram accounts linked to IR coordinated influence operations
+- [Incarcerated Iranians](https://github.com/introvertAnonymous/Incarcerated_iranian) — Tracking people arrested during the 2022 Woman Life Freedom uprising
+- [People Killed by Islamic Republic](https://github.com/IranFreeCountry/people-killed-by-islamic-republic) — Individual profiles of victims killed by the regime
+- [OSINT Tools Iran](https://github.com/paulpogoda/OSINT-Tools-Iran) — Investigation tools and resources for research on the Islamic Republic
+
 ## Tech Stack
 
 Deliberately minimal. No frameworks, no build tools, no dependencies.
