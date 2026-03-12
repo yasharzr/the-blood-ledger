@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blood Ledger — Atrocities of the Islamic Republic of Iran</title>
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="The Blood Ledger">
+    <meta property="og:description" content="A daily record of documented atrocities committed by the Islamic Republic of Iran since 1979. Nearly 40,000 documented lives taken.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Blood Ledger">
+    <meta name="twitter:description" content="A daily record of documented atrocities committed by the Islamic Republic of Iran since 1979.">
+    <meta name="description" content="The Blood Ledger documents daily atrocities committed by the Islamic Republic of Iran from 1979 to present. Over 1,100 events. Nearly 40,000 documented lives taken.">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #060606;
+            --surface: #0e0e0e;
+            --card: #141414;
+            --card-hover: #1a1a1a;
+            --border: #222;
+            --text: #e0e0e0;
+            --text-dim: #777;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --red-dark: #7b241c;
+            --red-faint: #2a0a0a;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, #0c0000 0%, var(--bg) 100%);
+        }
+
+        .header h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--red);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.2rem;
+        }
+
+        .header .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .header .years {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 0.3rem;
+        }
+
+        /* ===== DEATH COUNTER ===== */
+        .death-counter {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+        }
+
+        .counter-number {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--red-light);
+            line-height: 1.1;
+            text-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+            transition: text-shadow 0.5s ease;
+        }
+
+        .counter-number.pulse {
+            text-shadow: 0 0 40px rgba(231, 76, 60, 0.6), 0 0 80px rgba(231, 76, 60, 0.3);
+        }
+
+        .counter-label {
+            font-size: 0.75rem;
+            color: #666;
+            letter-spacing: 0.08em;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .counter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 0.8em;
+            background: var(--red);
+            margin-left: 4px;
+            vertical-align: baseline;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ===== EVENT DEATH BADGE ===== */
+        .event-deaths {
+            display: inline-block;
+            background: var(--red-dark);
+            color: #ddd;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+            margin-left: 0.6rem;
+            vertical-align: middle;
+            letter-spacing: 0.03em;
+        }
+
+        /* ===== DATE NAVIGATION ===== */
+        .date-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1.5rem 1rem;
+            user-select: none;
+        }
+
+        .nav-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--card-hover);
+            border-color: var(--red-dark);
+            color: var(--red-light);
+        }
+
+        .date-display {
+            text-align: center;
+            min-width: 200px;
+            cursor: pointer;
+        }
+
+        .date-display:hover .date-month {
+            color: var(--red-light);
+        }
+
+        .date-month {
+            display: block;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-dim);
+            transition: color 0.2s;
+        }
+
+        .date-day {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        /* ===== EVENTS ===== */
+        .events-section {
+            flex: 1;
+            padding: 0 1rem 3rem;
+            max-width: 720px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .events-count {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .event-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--red);
+            border-radius: 4px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .event-card:hover {
+            background: var(--card-hover);
+            border-left-color: var(--red-light);
+        }
+
+        .event-year {
+            font-family: Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 0.3rem;
+        }
+
+
+        .event-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-desc {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .event-src {
+            font-size: 0.7rem;
+            color: #444;
+            margin-top: 0.6rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .event-src a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .event-src a:hover {
+            color: var(--red);
+        }
+
+        /* ===== NO EVENTS ===== */
+        .no-events {
+            text-align: center;
+            padding: 3rem 1rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .no-events .candle {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: grayscale(0.3);
+        }
+
+        .no-events p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .no-events .ongoing {
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .no-events .ongoing-title {
+            color: var(--red);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-events .ongoing li {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+            list-style: none;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .no-events .ongoing li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--red-dark);
+        }
+
+        /* ===== CALENDAR MODAL ===== */
+        .cal-toggle {
+            display: block;
+            margin: 0 auto 2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .cal-toggle:hover {
+            border-color: var(--red-dark);
+            color: var(--red-light);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .calendar-modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            width: 90%;
+            max-width: 380px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .cal-month-select {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .cal-month-select button {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .cal-month-select button:hover {
+            background: var(--card-hover);
+            color: var(--red-light);
+        }
+
+        .cal-month-name {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .cal-grid .day-header {
+            text-align: center;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            padding: 0.3rem 0;
+        }
+
+        .cal-day {
+            text-align: center;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+        .cal-day:hover {
+            background: var(--card-hover);
+        }
+
+        .cal-day.has-events {
+            color: var(--red-light);
+            font-weight: 600;
+        }
+
+        .cal-day.has-events::after {
+            content: "";
+            display: block;
+            width: 4px;
+            height: 4px;
+            background: var(--red);
+            border-radius: 50%;
+            margin: 2px auto 0;
+        }
+
+        .cal-day.today {
+            background: var(--red-dark);
+            color: #fff;
+        }
+
+        .cal-day.selected {
+            outline: 2px solid var(--red);
+        }
+
+        .cal-day.empty {
+            cursor: default;
+        }
+
+        .cal-close {
+            display: block;
+            width: 100%;
+            margin-top: 1rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .cal-close:hover {
+            background: var(--card-hover);
+            color: var(--text);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: #444;
+        }
+
+        .footer a {
+            color: var(--red-dark);
+            text-decoration: none;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide-left { animation: slideLeft 0.3s ease; }
+        .slide-right { animation: slideRight 0.3s ease; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2rem; }
+            .counter-number { font-size: 2.5rem; }
+            .date-day { font-size: 3.5rem; }
+            .date-nav { gap: 0.8rem; }
+            .date-display { min-width: 150px; }
+            .event-card { padding: 1rem; }
+        }
+
+        /* ===== KEYBOARD HINT ===== */
+        .key-hint {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #333;
+            padding: 0.5rem;
+        }
+
+        .key-hint kbd {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 0.1rem 0.4rem;
+            font-family: monospace;
+            font-size: 0.7rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>The Blood Ledger</h1>
+            <p class="subtitle">Atrocities of the Islamic Republic of Iran</p>
+            <p class="years">1979 — 2026</p>
+            <div class="death-counter" id="deathCounter">
+                <div class="counter-number" id="counterNumber">0</div>
+                <div class="counter-label">documented lives taken by the Islamic Republic</div>
+            </div>
+        </header>
+
+        <div class="date-nav">
+            <button class="nav-btn" id="prevBtn" aria-label="Previous day">&larr;</button>
+            <div class="date-display" id="dateDisplay" title="Click to open calendar">
+                <span class="date-month" id="monthName"></span>
+                <span class="date-day" id="dayNumber"></span>
+            </div>
+            <button class="nav-btn" id="nextBtn" aria-label="Next day">&rarr;</button>
+        </div>
+
+        <button class="cal-toggle" id="calToggle">Jump to Date</button>
+
+        <section class="events-section" id="eventsSection"></section>
+
+        <div class="key-hint">
+            Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> arrow keys to navigate &middot; <kbd>T</kbd> for today
+        </div>
+
+        <footer class="footer">
+            The Blood Ledger — A memorial record of documented atrocities committed by the Islamic Republic regime.<br>
+            Sources include Amnesty International, Human Rights Watch, Iran Human Rights, UN reports, and verified news archives.<br>
+            <a href="https://github.com/yasharzr/the-blood-ledger" target="_blank" rel="noopener">Contribute on GitHub</a>
+        </footer>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal-overlay" id="calModal">
+        <div class="calendar-modal">
+            <div class="cal-month-select">
+                <button id="calPrev">&larr;</button>
+                <span class="cal-month-name" id="calMonthName"></span>
+                <button id="calNext">&rarr;</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <button class="cal-close" id="calClose">Close</button>
+        </div>
+    </div>
+
+    <script src="deaths.js"></script>
+    <script src="data.js"></script>
+    <script>
+        // ===== CONSTANTS =====
+        const MONTHS = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+        const DAY_HEADERS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+        const ONGOING_ABUSES = [
+            "Hundreds executed annually — one of the highest execution rates in the world",
+            "Systematic persecution of Baha'is, Christians, Sunnis, and other religious minorities",
+            "Mandatory hijab enforcement and morality police patrols",
+            "Imprisonment and torture of journalists, activists, and lawyers",
+            "Internet censorship and surveillance of citizens",
+            "Use of torture and forced confessions in prisons",
+            "Child marriage permitted under law",
+            "Stoning and flogging as legal punishments",
+            "Economic plunder by the IRGC"
+        ];
+
+        // ===== STATE =====
+        let currentMonth = new Date().getMonth(); // 0-indexed
+        let currentDay = new Date().getDate();
+        let calViewMonth = currentMonth;
+        let direction = ""; // for animation
+
+        // ===== DOM REFS =====
+        const $monthName = document.getElementById("monthName");
+        const $dayNumber = document.getElementById("dayNumber");
+        const $eventsSection = document.getElementById("eventsSection");
+        const $calModal = document.getElementById("calModal");
+        const $calGrid = document.getElementById("calGrid");
+        const $calMonthName = document.getElementById("calMonthName");
+
+        // ===== DEATH COUNTER =====
+        const $counterNumber = document.getElementById("counterNumber");
+
+        function animateCounter(target) {
+            const duration = 4000; // 4 seconds
+            const startTime = performance.now();
+
+            function easeOutExpo(t) {
+                return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            }
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easedProgress = easeOutExpo(progress);
+                const current = Math.floor(easedProgress * target);
+
+                $counterNumber.textContent = current.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    // Animation complete — show final number with cursor
+                    $counterNumber.textContent = target.toLocaleString();
+                    $counterNumber.innerHTML = target.toLocaleString() + '<span class="counter-cursor"></span>';
+                    $counterNumber.classList.add("pulse");
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        function initCounter() {
+            const total = calculateTotalDeaths();
+            // Small delay so the user sees the page first
+            setTimeout(() => animateCounter(total), 600);
+        }
+
+        // ===== INIT =====
+        function init() {
+            renderDay();
+            bindEvents();
+            initCounter();
+        }
+
+        // ===== RENDER DAY =====
+        function renderDay() {
+            const key = `${currentMonth + 1}-${currentDay}`;
+            $monthName.textContent = MONTHS[currentMonth];
+            $dayNumber.textContent = currentDay;
+
+            const events = EVENTS_DATA[key] || [];
+
+            const animClass = direction === "next" ? "slide-left" : direction === "prev" ? "slide-right" : "fadeIn";
+
+            if (events.length > 0) {
+                // Sort by year
+                const sorted = [...events].sort((a, b) => a.year - b.year);
+
+                $eventsSection.innerHTML =
+                    `<div class="events-count">${sorted.length} event${sorted.length > 1 ? "s" : ""} documented on this day</div>` +
+                    sorted.map(ev => `
+                        <div class="event-card ${animClass}">
+                            <div class="event-year">${ev.year}${ev.deaths ? `<span class="event-deaths">${ev.deaths.toLocaleString()} killed</span>` : ''}</div>
+                            <div class="event-title">${ev.title}</div>
+                            <div class="event-desc">${ev.desc}</div>
+                            ${ev.src ? `<div class="event-src">${ev.url ? `<a href="${ev.url}" target="_blank" rel="noopener">` : ''}Source: ${ev.src}${ev.url ? '</a>' : ''}</div>` : ''}
+                        </div>
+                    `).join("");
+            } else {
+                $eventsSection.innerHTML = `
+                    <div class="no-events ${animClass}">
+                        <div class="candle">&#x1F56F;</div>
+                        <p>No specific documented event is recorded for ${MONTHS[currentMonth]} ${currentDay}.</p>
+                        <p style="margin-top:0.8rem; font-size:0.8rem; color:#555;">
+                            But the machinery of oppression never rests.
+                        </p>
+                        <div class="ongoing">
+                            <div class="ongoing-title">Ongoing daily atrocities</div>
+                            <ul>
+                                ${ONGOING_ABUSES.map(a => `<li>${a}</li>`).join("")}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            direction = "";
+            updateHash();
+        }
+
+        // ===== NAVIGATION =====
+        function nextDay() {
+            direction = "next";
+            currentDay++;
+            if (currentDay > DAYS_IN_MONTH[currentMonth]) {
+                currentDay = 1;
+                currentMonth = (currentMonth + 1) % 12;
+            }
+            renderDay();
+        }
+
+        function prevDay() {
+            direction = "prev";
+            currentDay--;
+            if (currentDay < 1) {
+                currentMonth = (currentMonth - 1 + 12) % 12;
+                currentDay = DAYS_IN_MONTH[currentMonth];
+            }
+            renderDay();
+        }
+
+        function goToDate(month, day) {
+            direction = "";
+            currentMonth = month;
+            currentDay = day;
+            renderDay();
+            closeCalendar();
+        }
+
+        function goToToday() {
+            const now = new Date();
+            direction = "";
+            currentMonth = now.getMonth();
+            currentDay = now.getDate();
+            renderDay();
+        }
+
+        // ===== URL HASH =====
+        function updateHash() {
+            const m = currentMonth + 1;
+            history.replaceState(null, "", `#${m}-${currentDay}`);
+        }
+
+        function readHash() {
+            const hash = location.hash.replace("#", "");
+            if (hash) {
+                const parts = hash.split("-");
+                if (parts.length === 2) {
+                    const m = parseInt(parts[0]) - 1;
+                    const d = parseInt(parts[1]);
+                    if (m >= 0 && m < 12 && d >= 1 && d <= DAYS_IN_MONTH[m]) {
+                        currentMonth = m;
+                        currentDay = d;
+                    }
+                }
+            }
+        }
+
+        // ===== CALENDAR MODAL =====
+        function openCalendar() {
+            calViewMonth = currentMonth;
+            renderCalendar();
+            $calModal.classList.add("open");
+        }
+
+        function closeCalendar() {
+            $calModal.classList.remove("open");
+        }
+
+        function renderCalendar() {
+            $calMonthName.textContent = MONTHS[calViewMonth];
+
+            // Calculate the first day of month (using 2024 as reference since we want leap year)
+            const firstDay = new Date(2024, calViewMonth, 1).getDay();
+            const daysInMonth = DAYS_IN_MONTH[calViewMonth];
+
+            let html = DAY_HEADERS.map(d => `<div class="day-header">${d}</div>`).join("");
+
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                html += `<div class="cal-day empty"></div>`;
+            }
+
+            const today = new Date();
+            const isCurrentMonth = today.getMonth() === calViewMonth;
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const key = `${calViewMonth + 1}-${d}`;
+                const hasEvents = EVENTS_DATA[key] && EVENTS_DATA[key].length > 0;
+                const isToday = isCurrentMonth && d === today.getDate();
+                const isSelected = calViewMonth === currentMonth && d === currentDay;
+
+                let classes = "cal-day";
+                if (hasEvents) classes += " has-events";
+                if (isToday) classes += " today";
+                if (isSelected) classes += " selected";
+
+                html += `<div class="${classes}" data-day="${d}" onclick="goToDate(${calViewMonth}, ${d})">${d}</div>`;
+            }
+
+            $calGrid.innerHTML = html;
+        }
+
+        function calPrevMonth() {
+            calViewMonth = (calViewMonth - 1 + 12) % 12;
+            renderCalendar();
+        }
+
+        function calNextMonth() {
+            calViewMonth = (calViewMonth + 1) % 12;
+            renderCalendar();
+        }
+
+        // ===== EVENT BINDINGS =====
+        function bindEvents() {
+            document.getElementById("prevBtn").addEventListener("click", prevDay);
+            document.getElementById("nextBtn").addEventListener("click", nextDay);
+            document.getElementById("calToggle").addEventListener("click", openCalendar);
+            document.getElementById("dateDisplay").addEventListener("click", openCalendar);
+            document.getElementById("calClose").addEventListener("click", closeCalendar);
+            document.getElementById("calPrev").addEventListener("click", calPrevMonth);
+            document.getElementById("calNext").addEventListener("click", calNextMonth);
+
+            $calModal.addEventListener("click", function (e) {
+                if (e.target === $calModal) closeCalendar();
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if ($calModal.classList.contains("open")) {
+                    if (e.key === "Escape") closeCalendar();
+                    return;
+                }
+                if (e.key === "ArrowRight") nextDay();
+                else if (e.key === "ArrowLeft") prevDay();
+                else if (e.key === "t" || e.key === "T") goToToday();
+                else if (e.key === "c" || e.key === "C") openCalendar();
+            });
+
+            // Touch swipe
+            let touchStartX = 0;
+            document.addEventListener("touchstart", function (e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            document.addEventListener("touchend", function (e) {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 60) {
+                    if (diff > 0) prevDay();
+                    else nextDay();
+                }
+            }, { passive: true });
+        }
+
+        // ===== START =====
+        readHash();
+        init();
+    </script>
+</body>
+</html>
