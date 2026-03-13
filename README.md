@@ -1,6 +1,6 @@
 # The Blood Ledger
 
-### Nearly 40,000 documented lives taken by the Islamic Republic of Iran.
+### Over 110,000 documented lives taken by the Islamic Republic of Iran.
 
 **Every single day, for 47 years.**
 
@@ -22,7 +22,7 @@ The Blood Ledger is a daily calendar of documented atrocities committed by the I
 
 ## Why This Exists
 
-Numbers alone don't convey what 40,000 lives means. This project exists to make the scale of the Islamic Republic's violence impossible to ignore — one day, one event, one name at a time.
+Numbers alone don't convey what 110,000 lives means. This project exists to make the scale of the Islamic Republic's violence impossible to ignore — one day, one event, one name at a time.
 
 The regime counts on the world forgetting. This ledger refuses to let that happen.
 

@@ -7,12 +7,12 @@
 
     <!-- Open Graph / Social -->
     <meta property="og:title" content="The Blood Ledger">
-    <meta property="og:description" content="A daily record of documented atrocities committed by the Islamic Republic of Iran since 1979. Nearly 40,000 documented lives taken.">
+    <meta property="og:description" content="A daily record of documented atrocities committed by the Islamic Republic of Iran since 1979. Over 110,000 documented lives taken.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Blood Ledger">
     <meta name="twitter:description" content="A daily record of documented atrocities committed by the Islamic Republic of Iran since 1979.">
-    <meta name="description" content="The Blood Ledger documents daily atrocities committed by the Islamic Republic of Iran from 1979 to present. Over 1,100 events. Nearly 40,000 documented lives taken.">
+    <meta name="description" content="The Blood Ledger documents daily atrocities committed by the Islamic Republic of Iran from 1979 to present. Over 1,100 events. Over 110,000 documented lives taken.">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -131,6 +131,54 @@
             margin-left: 0.6rem;
             vertical-align: middle;
             letter-spacing: 0.03em;
+        }
+
+        .event-deaths.estimate {
+            background: rgba(123, 36, 28, 0.5);
+            border: 1px solid rgba(192, 57, 43, 0.3);
+        }
+
+        /* ===== DAILY DEATH SUMMARY ===== */
+        .day-death-summary {
+            text-align: center;
+            padding: 1rem 1rem 0.5rem;
+            max-width: 720px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .day-death-number {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1.2;
+        }
+
+        .day-death-label {
+            font-size: 0.7rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.2rem;
+        }
+
+        .day-death-breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
+        }
+
+        .year-death-chip {
+            font-size: 0.6rem;
+            color: #666;
+            background: rgba(192, 57, 43, 0.1);
+            border: 1px solid rgba(192, 57, 43, 0.15);
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            font-family: monospace;
         }
 
         /* ===== DATE NAVIGATION ===== */
@@ -509,6 +557,7 @@
         @media (max-width: 600px) {
             .header h1 { font-size: 2rem; }
             .counter-number { font-size: 2.5rem; }
+            .day-death-number { font-size: 1.5rem; }
             .date-day { font-size: 3.5rem; }
             .date-nav { gap: 0.8rem; }
             .date-display { min-width: 150px; }
@@ -556,6 +605,8 @@
         </div>
 
         <button class="cal-toggle" id="calToggle">Jump to Date</button>
+
+        <div class="day-death-summary" id="dayDeathSummary"></div>
 
         <section class="events-section" id="eventsSection"></section>
 
@@ -622,6 +673,17 @@
 
         // ===== DEATH COUNTER =====
         const $counterNumber = document.getElementById("counterNumber");
+        const $dayDeathSummary = document.getElementById("dayDeathSummary");
+
+        // Pre-calculate daily death rate per year (deaths / 366 for leap year cycle)
+        const DAILY_DEATHS_BY_YEAR = {};
+        let totalDailyAverage = 0;
+        for (const [year, count] of Object.entries(ANNUAL_DEATHS)) {
+            const daily = count / 365;
+            DAILY_DEATHS_BY_YEAR[year] = daily;
+            totalDailyAverage += daily;
+        }
+        totalDailyAverage = Math.round(totalDailyAverage);
 
         function animateCounter(target) {
             const duration = 4000; // 4 seconds
@@ -666,6 +728,30 @@
         }
 
         // ===== RENDER DAY =====
+        function getDeathBadge(ev) {
+            if (ev.deaths) {
+                return `<span class="event-deaths">${ev.deaths.toLocaleString()} killed</span>`;
+            }
+            // Show estimated daily deaths for this year
+            const yearDeaths = ANNUAL_DEATHS[ev.year];
+            if (yearDeaths) {
+                const dailyEst = Math.round(yearDeaths / 365);
+                return `<span class="event-deaths estimate">~${dailyEst.toLocaleString()} killed this day</span>`;
+            }
+            return '';
+        }
+
+        function renderDayDeathSummary() {
+            // Calculate total estimated deaths for this calendar day across all years
+            const total = calculateTotalDeaths();
+            const dailyAvg = Math.round(total / 365);
+
+            $dayDeathSummary.innerHTML = `
+                <div class="day-death-number">~${dailyAvg.toLocaleString()} lives</div>
+                <div class="day-death-label">taken on average, every single day, for 47 years</div>
+            `;
+        }
+
         function renderDay() {
             const key = `${currentMonth + 1}-${currentDay}`;
             $monthName.textContent = MONTHS[currentMonth];
@@ -675,15 +761,29 @@
 
             const animClass = direction === "next" ? "slide-left" : direction === "prev" ? "slide-right" : "fadeIn";
 
+            // Always show daily death summary
+            renderDayDeathSummary();
+
             if (events.length > 0) {
                 // Sort by year
                 const sorted = [...events].sort((a, b) => a.year - b.year);
 
+                // Calculate total documented deaths for this specific day
+                let dayTotal = 0;
+                sorted.forEach(ev => {
+                    if (ev.deaths) {
+                        dayTotal += ev.deaths;
+                    } else {
+                        const yearDeaths = ANNUAL_DEATHS[ev.year];
+                        if (yearDeaths) dayTotal += Math.round(yearDeaths / 365);
+                    }
+                });
+
                 $eventsSection.innerHTML =
-                    `<div class="events-count">${sorted.length} event${sorted.length > 1 ? "s" : ""} documented on this day</div>` +
+                    `<div class="events-count">${sorted.length} event${sorted.length > 1 ? "s" : ""} documented on this day &middot; ${dayTotal.toLocaleString()} lives lost</div>` +
                     sorted.map(ev => `
                         <div class="event-card ${animClass}">
-                            <div class="event-year">${ev.year}${ev.deaths ? `<span class="event-deaths">${ev.deaths.toLocaleString()} killed</span>` : ''}</div>
+                            <div class="event-year">${ev.year}${getDeathBadge(ev)}</div>
                             <div class="event-title">${ev.title}</div>
                             <div class="event-desc">${ev.desc}</div>
                             ${ev.src ? `<div class="event-src">${ev.url ? `<a href="${ev.url}" target="_blank" rel="noopener">` : ''}Source: ${ev.src}${ev.url ? '</a>' : ''}</div>` : ''}

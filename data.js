@@ -990,7 +990,7 @@ const EVENTS_DATA = {
         { year: 2003, title: "Student Protests Commemorating 18 Tir Crushed", desc: "Students attempting to mark the fourth anniversary of the 1999 uprising were preemptively arrested. Campuses sealed by security forces.", src: "Human Rights Watch, 'Iran: Student Protests', 2003" }
     ],
     "7-11": [
-        { year: 1988, title: "1988 Prison Massacre Begins", desc: "Following the ceasefire, Khomeini issued a fatwa ordering the execution of all political prisoners who remained loyal to their beliefs. The massacre of thousands began.", src: "Amnesty International, 'Iran: Blood-Soaked Secrets', 2017", url: "https://www.amnesty.org/en/documents/mde13/9421/2018/en/", deaths: 5000 },
+        { year: 1988, title: "1988 Prison Massacre Begins", desc: "Following the ceasefire, Khomeini issued a fatwa ordering the execution of all political prisoners who remained loyal to their beliefs. The massacre of thousands began.", src: "Amnesty International, 'Iran: Blood-Soaked Secrets', 2017", url: "https://www.amnesty.org/en/documents/mde13/9421/2018/en/", deaths: 30000 },
         { year: 2009, title: "Green Movement Supporters Continue Disappearing", desc: "Families searched desperately for disappeared protesters. Many would never be found; others discovered in mass graves months later.", src: "Human Rights Watch, 'Iran: Account for Missing Protesters', 2009" },
         { year: 2021, title: "Internet Censorship Tightens Further", desc: "Regime accelerated plans for a 'National Information Network' — an isolated Iranian intranet designed to cut citizens off from the global internet.", src: "Freedom House, 'Freedom on the Net', 2021" }
     ],
